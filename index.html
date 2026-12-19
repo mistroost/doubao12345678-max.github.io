@@ -15,7 +15,7 @@
 </head>
 <body>
 <div id="app" aria-live="polite">
-  <div id="loader" style="min-height:100vh;display:flex;align-items:center;justify-content:center;color:#8aa69c;font-family:system-ui,sans-serif;font-size:14px;letter-spacing:1px">正在载入 AndVM 沉浸式介绍…</div>
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;color:#8aa69c;font-family:system-ui,sans-serif;font-size:14px;letter-spacing:1px">正在载入 AndVM 沉浸式介绍…</div>
 </div>
 <script>
 (function(){
@@ -28,7 +28,7 @@
     document.body.appendChild(s);
   }
   (function next(i){
-    if(i>=parts.length){ var l=document.getElementById("loader"); if(l) l.remove(); loadApp(); return; }
+    if(i>=parts.length){ var l=app.querySelector("div"); if(l) l.remove(); loadApp(); return; }
     fetch(parts[i]).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); }).then(function(t){
       app.insertAdjacentHTML("beforeend", t); next(i+1);
     }).catch(function(e){
